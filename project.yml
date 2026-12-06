@@ -1,0 +1,40 @@
+name: RobotHand
+options:
+  bundleIdPrefix: dev.robothand
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  RobotHand:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.robothand.shell
+        PRODUCT_NAME: RobotHand
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Robot Hand
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiredDeviceCapabilities:
+          - arm64
+          - arkit
+        NSCameraUsageDescription: Robot Hand uses the camera to track the phone's position with ARKit.
+        NSLocalNetworkUsageDescription: Robot Hand connects to a web page on your local network.
+        NSMotionUsageDescription: Robot Hand uses motion sensors to track the phone's position.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoadsInWebContent: true
